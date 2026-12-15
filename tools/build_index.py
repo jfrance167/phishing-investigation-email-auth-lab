@@ -12,7 +12,8 @@ def run_order(bundle, relative):
     metadata = bundle / "run.json"
     if not metadata.exists():
         return (False, 0, relative)
-    started = json.loads(bounded_bytes(metadata))["started_unix"]
+    record = json.loads(bounded_bytes(metadata))
+    started = record.get("started_unix") if isinstance(record, dict) else None
     if type(started) not in (int, float) or not 0 <= started < 253402300800 or not math.isfinite(started):
         raise ValueError("Invalid recorded start time")
     return (True, started, relative)

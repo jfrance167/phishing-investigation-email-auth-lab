@@ -49,6 +49,16 @@ class IndexTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 build(root)
 
+    def test_incomplete_run_metadata_is_a_validation_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = bundle(root, "incomplete", 1)
+            for data in ({}, None, []):
+                (path / "run.json").write_bytes(json.dumps(data).encode())
+                (path / "SHA256.json").write_bytes(json.dumps(manifest(path)).encode())
+                with self.subTest(data=data), self.assertRaisesRegex(ValueError, "start time"):
+                    build(root)
+
     def test_invalid_recorded_time(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
