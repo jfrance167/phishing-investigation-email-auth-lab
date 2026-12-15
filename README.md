@@ -105,6 +105,8 @@ limits are in [docs/REPORTING.md](docs/REPORTING.md).
 
 ## Verify and review
 
+The derived index orders verified runs by the recorded `started_unix` in `run.json`. Equal timestamps use the lexicographically last relative path. Older bundles without `run.json` rank below dated runs and use the same path fallback. A present run record must supply a valid start time. That fallback establishes a stable selection only. It cannot establish historical order. The original evidence stays unchanged. Use a disposable copy when regenerating the index.
+
 ```powershell
 python -m unittest discover -s tests -v
 python -m bandit -r tools
